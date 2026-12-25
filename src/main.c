@@ -23,6 +23,7 @@
 int lsh_cd(char **args);
 int lsh_help(char **args);
 int lsh_exit(char **args);
+int lsh_hello(char **args);
 
 /*
   List of builtin commands, followed by their corresponding functions.
@@ -30,13 +31,15 @@ int lsh_exit(char **args);
 char *builtin_str[] = {
   "cd",
   "help",
-  "exit"
+  "exit",
+  "hello"
 };
 
 int (*builtin_func[]) (char **) = {
   &lsh_cd,
   &lsh_help,
-  &lsh_exit
+  &lsh_exit,
+  &lsh_hello
 };
 
 int lsh_num_builtins() {
@@ -94,6 +97,30 @@ int lsh_exit(char **args)
   return 0;
 }
 
+/**
+  @brief Builtin command: hello.
+  @param args List of args.  Not examined.
+  @return Always return 0, to show User infomation.
+ */
+int lsh_hello(char **args)
+{
+ //detect that argument is add in neccessary
+ if(args[1] == NULL || args[2] == NULL)
+ {
+   fprintf(stderr,
+           "Usage: hello <username> <id>\n");
+   return 1;
+ }
+ // put out User infomation
+ printf("\n");
+ printf("Welcome to Linux!\n");
+ printf("Username: %s\n",args[1]);
+ printf("User ID: %s\n",args[2]);
+ printf("\n");
+
+ //return and receive cmd
+ return 1;
+}
 /**
   @brief Launch a program and wait for it to terminate.
   @param args Null terminated list of arguments (including program).
